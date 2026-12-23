@@ -1,0 +1,42 @@
+
+<div class="sidebar">
+
+  <div class="logo">
+    <h2>Product Admin</h2>
+  </div>
+
+  <nav>
+
+    <a routerLink="/dashboard"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact: true}">
+      Dashboard
+    </a>
+
+    <a routerLink="/products"
+       routerLinkActive="active">
+      Products
+    </a>
+
+    <a routerLink="/categories"
+       routerLinkActive="active">
+      Categories
+    </a>
+
+    <a routerLink="/orders"
+       routerLinkActive="active">
+      Orders
+    </a>
+
+    <a routerLink="/settings"
+       routerLinkActive="active">
+      Settings
+    </a>
+
+  </nav>
+
+  <button class="logout-btn" (click)="logout()">
+    Logout
+  </button>
+
+</div>

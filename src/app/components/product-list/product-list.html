@@ -1,0 +1,249 @@
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h2>Product Management</h2>
+
+    <button
+      class="add-btn"
+      type="button"
+      (click)="openAddForm()">
+
+      + Add New Product
+
+    </button>
+  </div>
+
+  <!-- Success Message -->
+  <div
+    *ngIf="successMessage"
+    class="success-message"
+    role="status">
+
+    {{ successMessage }}
+
+  </div>
+
+  <!-- Error Message -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Loading Message -->
+  <div *ngIf="isLoading" class="loading">
+    Loading products...
+  </div>
+
+  <!-- Add / Edit Form -->
+  <div *ngIf="showAddForm" class="add-form">
+
+    <div class="form-heading">
+
+      <h3>
+        {{ editingProductId !== null
+          ? 'Edit Product'
+          : 'Add New Product' }}
+      </h3>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="cancelAdd()"
+        aria-label="Close form">
+
+        ×
+
+      </button>
+
+    </div>
+
+    <form
+      [formGroup]="productForm"
+      (ngSubmit)="saveProduct()">
+
+      <!-- Title -->
+      <label for="title">Product Title *</label>
+
+      <input
+        id="title"
+        type="text"
+        placeholder="Product Title"
+        formControlName="title">
+
+      <small
+        class="validation"
+        *ngIf="f['title'].touched && f['title'].invalid">
+
+        Enter a title with at least 3 characters.
+
+      </small>
+
+      <!-- Price -->
+      <label for="price">Price *</label>
+
+      <input
+        id="price"
+        type="number"
+        min="0.01"
+        placeholder="Price"
+        formControlName="price">
+
+      <small
+        class="validation"
+        *ngIf="f['price'].touched && f['price'].invalid">
+
+        Enter a price greater than 0.
+
+      </small>
+
+      <!-- Category -->
+      <label for="category">Category *</label>
+
+      <input
+        id="category"
+        type="text"
+        placeholder="e.g. beauty, smartphones"
+        formControlName="category">
+
+      <small
+        class="validation"
+        *ngIf="f['category'].touched && f['category'].invalid">
+
+        Category is required.
+
+      </small>
+
+      <!-- Description -->
+      <label for="description">Description *</label>
+
+      <textarea
+        id="description"
+        rows="3"
+        placeholder="Product Description"
+        formControlName="description">
+      </textarea>
+
+      <small
+        class="validation"
+        *ngIf="f['description'].touched && f['description'].invalid">
+
+        Description must contain at least 10 characters.
+
+      </small>
+
+      <!-- Image URL -->
+      <label for="thumbnail">Product Image URL (optional)</label>
+
+      <input
+        id="thumbnail"
+        type="url"
+        placeholder="https://example.com/image.jpg"
+        formControlName="thumbnail">
+
+      <!-- Form Buttons -->
+      <div class="form-actions">
+
+        <button
+          class="save-btn"
+          type="submit"
+          [disabled]="isSubmitting">
+
+          {{
+            isSubmitting
+              ? 'Saving...'
+              : (editingProductId !== null
+                  ? 'Update Product'
+                  : 'Save Product')
+          }}
+
+        </button>
+
+        <button
+          class="cancel-btn"
+          type="button"
+          (click)="cancelAdd()">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Product Cards -->
+  <div class="product-container">
+
+    <div
+      class="product-card"
+      *ngFor="let product of products">
+
+      <!-- Product Image -->
+      <img
+        [src]="product.thumbnail || 'https://placehold.co/300x200?text=Product'"
+        [alt]="product.title">
+
+      <!-- Product Details -->
+      <h3>{{ product.title }}</h3>
+
+      <p>{{ product.description }}</p>
+
+      <p>
+        <b>Price:</b> ${{ product.price }}
+      </p>
+
+      <p>
+        <b>Category:</b> {{ product.category }}
+      </p>
+
+      <p *ngIf="product.brand">
+        <b>Brand:</b> {{ product.brand }}
+      </p>
+
+      <p *ngIf="product.rating != null">
+        <b>Rating:</b> ⭐ {{ product.rating }}
+      </p>
+
+      <p *ngIf="product.stock != null">
+        <b>Stock:</b> {{ product.stock }}
+      </p>
+
+      <!-- Edit and Delete -->
+      <div class="card-actions">
+
+        <button
+          class="edit-btn"
+          type="button"
+          (click)="openEditForm(product)">
+
+          Edit
+
+        </button>
+
+        <button
+          class="delete-btn"
+          type="button"
+          (click)="deleteProduct(product)">
+
+          Delete
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Empty Products -->
+  <p
+    *ngIf="!isLoading && products.length === 0 && !errorMessage">
+
+    No products available.
+
+  </p>
+
+</div>
